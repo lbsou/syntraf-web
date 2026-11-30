@@ -34,7 +34,7 @@
       macQuarantine: "Archive téléchargée avec un navigateur ? Retirez la quarantaine de macOS avant d'installer : {xattr}",
       macUntested: "Le package macOS n'a pas encore été essayé sur un Mac.",
       update: "Mettre à jour ou désinstaller",
-      updateText: "Mettre à jour : installez le package d'une version plus récente de la même façon ; la configuration et les mesures sont gardées. Désinstaller : {un} dans le dossier du package ({purge} efface aussi configuration et données).",
+      updateText: "Mettre à jour : installez le package d'une version plus récente de la même façon ; la configuration, les mesures et l'identité de l'hôte (ses clés) sont gardées. Désinstaller : {un} dans le dossier du package ; l'identité est gardée pour une réinstallation ({purge} efface aussi identité, configuration et données).",
       copy: "Copier", copied: "Copié", srv: "<serveur>", tok: "<jeton>",
       missing: "Ce package n'est pas publié pour la version {v}. Les autres sont dans les releases GitHub.",
       choose: "",
@@ -71,7 +71,7 @@
       macQuarantine: "Downloaded with a browser? Remove the macOS quarantine before installing: {xattr}",
       macUntested: "The macOS package has not been tried on a Mac yet.",
       update: "Update or uninstall",
-      updateText: "Update: install the package of a newer version the same way; configuration and measurements are kept. Uninstall: {un} in the package folder ({purge} also erases configuration and data).",
+      updateText: "Update: install the package of a newer version the same way; configuration, measurements and the host's identity (its keys) are kept. Uninstall: {un} in the package folder; the identity is kept for a reinstallation ({purge} also erases identity, configuration and data).",
       copy: "Copy", copied: "Copied", srv: "<server>", tok: "<token>",
       missing: "This package is not published for version {v}. The others are in the GitHub releases.",
       mib: "MiB"
