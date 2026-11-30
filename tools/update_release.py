@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Met le site à jour pour une nouvelle version de SYNTRAF : écrit release.js depuis le dossier dist/ de SYNTRAF.
 
-    python tools/update_release.py ../syntraf/dist
+    python tools/update_release.py ../syntraf/dist [--date AAAA-MM-JJ]
 
 Lit dist/SHA256SUMS et la taille de chaque archive (syntraf-<rôle>-<version>-<plateforme>.<ext>). Les archives sont
-les fichiers joints de la release GitHub v<version> du dépôt lbsou/syntraf (voir README.md).
+les fichiers joints de la release GitHub v<version> du dépôt lbsou/syntraf (voir README.md). La date de publication
+affichée par la page est celle de cette release GitHub (lue par l'API publique), ou celle donnée par --date.
 """
+import datetime
 import json
 import re
 import sys
+import urllib.request
 from pathlib import Path
 
 REPO = "lbsou/syntraf"  # les packages sont publiés comme release du dépôt du code
@@ -37,13 +40,43 @@ def read(dist):
             "base": f"https://github.com/{REPO}/releases/download/v{version}/", "files": files}
 
 
+def github_published(tag, fetch=None):
+    """Date (AAAA-MM-JJ) de publication de la release TAG de lbsou/syntraf, lue par l'API publique de GitHub."""
+    url = f"https://api.github.com/repos/{REPO}/releases/tags/{tag}"
+    if fetch is None:
+        def fetch(u):
+            req = urllib.request.Request(u, headers={"Accept": "application/vnd.github+json",
+                                                     "User-Agent": "syntraf-web-update-release"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                return json.load(r)
+    try:
+        return checked_date(str(fetch(url)["published_at"])[:10])
+    except Exception as exc:  # noqa: BLE001 - réseau, release absente, réponse inattendue
+        raise SystemExit(f"date de publication de {tag} introuvable sur GitHub ({type(exc).__name__}: {exc}) : "
+                         f"la donner avec --date AAAA-MM-JJ")
+
+
+def checked_date(text):
+    try:
+        return datetime.date.fromisoformat(text).isoformat()
+    except ValueError:
+        raise SystemExit(f"date invalide : {text!r} (attendu AAAA-MM-JJ)")
+
+
 def main():
-    if len(sys.argv) != 2:
+    args = sys.argv[1:]
+    date = None
+    if len(args) == 3 and args[1] == "--date":
+        date = checked_date(args[2])
+        args = args[:1]
+    if len(args) != 1:
         raise SystemExit(__doc__)
-    release = read(sys.argv[1])
+    release = read(args[0])
+    release["published"] = date or github_published(release["tag"])
     OUT.write_text("// Généré par tools/update_release.py : ne pas modifier à la main.\nwindow.SYNTRAF_RELEASE = "
                    + json.dumps(release, indent=2) + ";\n", encoding="utf-8")
-    print(f"release.js : SYNTRAF {release['version']}, {len(release['files'])} archives")
+    print(f"release.js : SYNTRAF {release['version']} publiée le {release['published']}, "
+          f"{len(release['files'])} archives")
 
 
 if __name__ == "__main__":

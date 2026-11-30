@@ -21,7 +21,8 @@ la page les télécharge.
 python packaging/build_packages.py
 # 2. publier la release v<version> de lbsou/syntraf avec dist/syntraf-* et dist/SHA256SUMS
 #    (gh release create v<version> ../syntraf/dist/syntraf-* ../syntraf/dist/SHA256SUMS, ou l'interface GitHub)
-# 3. ici : mettre la page à la version publiée
+# 3. ici : mettre la page à la version publiée (date de publication lue sur la release GitHub ;
+#    sans accès à GitHub : --date AAAA-MM-JJ)
 python tools/update_release.py ../syntraf/dist
 ```
 

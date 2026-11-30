@@ -12,7 +12,7 @@
       roleServer: "le serveur", roleServerHint: "interface web, VictoriaMetrics et Grafana",
       roleProbe: "une sonde", roleProbeHint: "mesure vers les autres sondes",
       platformLegend: "Sur", macosHint: "Apple silicon",
-      footVersion: "Version", footSource: "Code source et documentation",
+      footVersion: "Version", footSource: "Code source et documentation", footPublished: ", publiée le {d}",
       download: "Télécharger", downloadTitle: "Télécharger le package",
       offline: "La machine n'a pas accès à Internet ? Copiez l'archive dessus (scp, clé USB) : l'installation se fait sans réseau.",
       orCurl: "Ou directement sur la machine :",
@@ -49,7 +49,7 @@
       roleServer: "the server", roleServerHint: "web interface, VictoriaMetrics and Grafana",
       roleProbe: "a probe", roleProbeHint: "measures towards the other probes",
       platformLegend: "Running", macosHint: "Apple silicon",
-      footVersion: "Version", footSource: "Source code and documentation",
+      footVersion: "Version", footSource: "Source code and documentation", footPublished: ", published on {d}",
       download: "Download", downloadTitle: "Download the package",
       offline: "No Internet access on that machine? Copy the archive to it (scp, USB key): the installation needs no network.",
       orCurl: "Or straight on the machine:",
@@ -201,6 +201,17 @@
     });
   }
 
+  // Date de publication de la release (release.js, AAAA-MM-JJ), écrite dans la langue de la page ; rien sans date
+  function showPublished() {
+    var el = document.getElementById("published");
+    if (!el) return;
+    var d = /^\d{4}-\d{2}-\d{2}$/.test(R.published || "") ? new Date(R.published + "T00:00:00Z") : null;
+    if (!d || isNaN(d)) { el.textContent = ""; return; }
+    var text = d.toLocaleDateString(state.lang === "fr" ? "fr-CA" : "en-CA",
+                                    { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+    el.textContent = (T[state.lang].footPublished || T.fr.footPublished).split("{d}").join(text);
+  }
+
   function applyLang(lang) {
     state.lang = T[lang] ? lang : "fr";
     document.documentElement.lang = state.lang;
@@ -212,6 +223,7 @@
       b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === state.lang));
     });
     document.title = "SYNTRAF";
+    showPublished();
     try { localStorage.setItem("syntraf-lang", state.lang); } catch (e) { /* stockage refusé */ }
     render();
   }

@@ -44,5 +44,6 @@ window.SYNTRAF_RELEASE = {
       "size": 31418583,
       "sha256": "204fdd9a2436fd8c19a43090f13eca1ee9d388ffbdde3dfe73805303d478fd37"
     }
-  }
+  },
+  "published": "2026-11-30"
 };
