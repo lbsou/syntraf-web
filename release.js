@@ -1,48 +1,48 @@
 // Généré par tools/update_release.py : ne pas modifier à la main.
 window.SYNTRAF_RELEASE = {
-  "version": "0.45.221",
-  "tag": "v0.45.221",
-  "base": "https://github.com/lbsou/syntraf/releases/download/v0.45.221/",
+  "version": "0.45.236",
+  "tag": "v0.45.236",
+  "base": "https://github.com/lbsou/syntraf/releases/download/v0.45.236/",
   "files": {
     "server/linux-x86_64": {
-      "name": "syntraf-server-0.45.221-linux-x86_64.tar.gz",
-      "size": 554342379,
-      "sha256": "8a952d21965f04775b906f1dff63627eeb301b793c88005198aff964897e2139"
+      "name": "syntraf-server-0.45.236-linux-x86_64.tar.gz",
+      "size": 554350499,
+      "sha256": "938da27508d616343c7298f453ab39e74b537de654350184b100f22b8777e5e1"
     },
     "probe/linux-x86_64": {
-      "name": "syntraf-probe-0.45.221-linux-x86_64.tar.gz",
-      "size": 43831724,
-      "sha256": "4fc70ab3af08a8bf97bcaf9dc9d12758e7d90f4785ccd0cb99637958778a049d"
+      "name": "syntraf-probe-0.45.236-linux-x86_64.tar.gz",
+      "size": 43836044,
+      "sha256": "597485d077eb8556844cd154b130c28240454ec5c0a931cbd76be4859472bfa1"
     },
     "server/linux-musl-x86_64": {
-      "name": "syntraf-server-0.45.221-linux-musl-x86_64.tar.gz",
-      "size": 548029473,
-      "sha256": "7eb0589320dacd88ba4a0d4ca389f8c98a238e4ff7dabb6af814e137b5867304"
+      "name": "syntraf-server-0.45.236-linux-musl-x86_64.tar.gz",
+      "size": 548032656,
+      "sha256": "1896f14569088b11cd63128606e21a16d8ef9d16fc38248a09a5614aa19a5437"
     },
     "probe/linux-musl-x86_64": {
-      "name": "syntraf-probe-0.45.221-linux-musl-x86_64.tar.gz",
-      "size": 36509059,
-      "sha256": "6629bf990e87f7f87e7549f8b04bd66937766df1a9113a0a4774e1cff1e26ac0"
+      "name": "syntraf-probe-0.45.236-linux-musl-x86_64.tar.gz",
+      "size": 36513312,
+      "sha256": "db76c5b7dac164f5d510f7da71934daf59ce938d1262cb9687d68486e3b92c9b"
     },
     "server/windows-x86_64": {
-      "name": "syntraf-server-0.45.221-windows-x86_64.zip",
-      "size": 543763370,
-      "sha256": "d6a41f7439b7ff7dcd6690500b224dd51da64697cafd5f095457bb560f00d2ab"
+      "name": "syntraf-server-0.45.236-windows-x86_64.zip",
+      "size": 543768455,
+      "sha256": "90a2741daad7906bd097e5309fa0cceab2419b2f71c629237596e7e7e78f3e75"
     },
     "probe/windows-x86_64": {
-      "name": "syntraf-probe-0.45.221-windows-x86_64.zip",
-      "size": 31944906,
-      "sha256": "d8d02d4e4540716ef3df1b45cd8bd88dd80daccea7864ea7ae1d7b1e2e752962"
+      "name": "syntraf-probe-0.45.236-windows-x86_64.zip",
+      "size": 31949759,
+      "sha256": "c5d6cb4fdc7ac6b0e74699787d317d9aa40d28a89d7f868e522630279dec55d2"
     },
     "server/macos-arm64": {
-      "name": "syntraf-server-0.45.221-macos-arm64.tar.gz",
-      "size": 527135990,
-      "sha256": "de04adee60b01a094ce8f41c1fe36aaebea18a07380dd047a95b6f1e7da6ae29"
+      "name": "syntraf-server-0.45.236-macos-arm64.tar.gz",
+      "size": 527139602,
+      "sha256": "9ad85cfd9b5523e9285db34c34f569486ae58b059e365bf9a691063eae281b16"
     },
     "probe/macos-arm64": {
-      "name": "syntraf-probe-0.45.221-macos-arm64.tar.gz",
-      "size": 31502157,
-      "sha256": "dd5694d644221d6546158fbbdaa4e93cebd47c8bd9e127d301081085dafc36b3"
+      "name": "syntraf-probe-0.45.236-macos-arm64.tar.gz",
+      "size": 31505975,
+      "sha256": "5308b24dda16b666752513433b8b6e2eb1361a8d8735c04b38e1718b77b56541"
     }
   },
   "published": "2026-12-07"
