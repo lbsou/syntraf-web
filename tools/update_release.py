@@ -12,11 +12,30 @@ import json
 import re
 import sys
 import urllib.request
+import zipfile
 from pathlib import Path
 
 REPO = "lbsou/syntraf"  # les packages sont publiés comme release du dépôt du code
 NAME = re.compile(r"^syntraf-(server|probe)-([0-9][0-9.]*)-([a-z0-9_-]+?)\.(tar\.gz|zip)$")
 OUT = Path(__file__).resolve().parents[1] / "release.js"
+USER_SWITCH = re.compile(r"\[switch\]\$User\b", re.IGNORECASE)
+
+
+def user_install(dist, files):
+    """L'installateur Windows de la sonde accepte -User (installation sans droits admin) : la page propose le choix."""
+    f = files.get("probe/windows-x86_64")
+    if not f:
+        return False
+    try:
+        with zipfile.ZipFile(Path(dist) / f["name"]) as z:
+            scripts = [n for n in z.namelist() if n.count("/") == 1 and n.endswith("/install.ps1")]
+            if not scripts:
+                return False
+            text = z.read(scripts[0]).decode("utf-8-sig", errors="replace")
+    except zipfile.BadZipFile:  # archive illisible : pas de choix proposé
+        return False
+    m = re.search(r"param\((.*?)\n\)", text, re.S) or re.search(r"param\(([^)]*)\)", text, re.S)
+    return bool(m and USER_SWITCH.search(m.group(1)))
 
 
 def read(dist):
@@ -37,7 +56,8 @@ def read(dist):
         raise SystemExit(f"une seule version attendue dans SHA256SUMS, trouvé : {sorted(versions) or 'aucune'}")
     version = versions.pop()
     return {"version": version, "tag": f"v{version}",
-            "base": f"https://github.com/{REPO}/releases/download/v{version}/", "files": files}
+            "base": f"https://github.com/{REPO}/releases/download/v{version}/", "files": files,
+            "userInstall": user_install(dist, files)}
 
 
 def github_published(tag, fetch=None):

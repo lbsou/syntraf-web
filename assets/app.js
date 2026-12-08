@@ -18,6 +18,13 @@
       orCurl: "Ou directement sur la machine :",
       verify: "Vérifier l'empreinte SHA-256",
       install: "Installer", installAdmin: "Installer, dans un terminal (PowerShell ou invite de commandes) lancé en administrateur",
+      installUser: "Installer, dans un terminal ordinaire (PowerShell ou invite de commandes)",
+      modeLegend: "Installation",
+      modeAdmin: "Administrateur (service, mesure en permanence)",
+      modeUser: "Sans droits admin (poste de travail, mesure pendant la session)",
+      userNotes: "La sonde s'installe dans votre profil et démarre à l'ouverture de votre session : elle ne mesure que pendant que la session est ouverte. Elle n'ouvre aucun port : elle mesure elle-même les deux sens.",
+      userServer: "Il faut un serveur SYNTRAF 0.45.298 ou plus récent ; avec un serveur plus ancien, cochez « Behind NAT » dans la fiche de la sonde.",
+      userPolicy: "Si la politique du poste interdit d'exécuter des programmes depuis votre profil (AppLocker, antivirus), l'installation le dit : voyez avec votre service informatique.",
       probeFields: "Indiquez le serveur et le jeton d'enrôlement : ils s'insèrent dans la commande.",
       fServer: "Adresse du serveur", fToken: "Jeton d'enrôlement",
       tokenWhere: "Le jeton s'affiche à la fin de l'installation du serveur ; on le retrouve dans l'interface, Server › Tokens.",
@@ -55,6 +62,13 @@
       orCurl: "Or straight on the machine:",
       verify: "Check the SHA-256 digest",
       install: "Install", installAdmin: "Install, in a terminal (PowerShell or Command Prompt) run as administrator",
+      installUser: "Install, in an ordinary terminal (PowerShell or Command Prompt)",
+      modeLegend: "Installation",
+      modeAdmin: "Administrator (service, always measuring)",
+      modeUser: "Without admin rights (workstation, measures while you are logged on)",
+      userNotes: "The probe installs in your profile and starts when you log on: it only measures while your session is open. It opens no port: it measures both directions itself.",
+      userServer: "It needs a SYNTRAF server 0.45.298 or later; with an older server, tick “Behind NAT” on the probe's page.",
+      userPolicy: "If the workstation's policy forbids running programs from your profile (AppLocker, antivirus), the installation says so: ask your IT department.",
       probeFields: "Enter the server and the enrollment token: they go into the command.",
       fServer: "Server address", fToken: "Enrollment token",
       tokenWhere: "The token is shown at the end of the server installation, and in the interface under Server › Tokens.",
@@ -82,7 +96,7 @@
                  windows: "windows-x86_64", macos: "macos-arm64" };
   var CONF = { linux: "/etc/syntraf-{r}", macos: "/usr/local/etc/syntraf-{r}", windows: "C:\\ProgramData\\SYNTRAF\\{r}" };
   var R = window.SYNTRAF_RELEASE || { version: "?", files: {}, base: "" };
-  var state = { lang: "fr", role: null, platform: null, server: "", token: "" };
+  var state = { lang: "fr", role: null, platform: null, server: "", token: "", mode: "admin" };
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -123,6 +137,9 @@
       return;
     }
     var win = plat === "windows", mac = plat === "macos";
+    // Sonde Windows sans droits admin (install.ps1 -User) : proposée si l'installateur publié la connaît
+    var offerUser = role === "probe" && win && R.userInstall === true;
+    var user = offerUser && state.mode === "user";
     var url = R.base + f.name;
     var dir = f.name.replace(/\.(tar\.gz|zip)$/, "");
     var conf = CONF[win ? "windows" : mac ? "macos" : "linux"].replace("{r}", role);
@@ -142,7 +159,14 @@
       "</details></li>";
 
     // 2. Installer
-    html += "<li><h3>" + t(win ? "installAdmin" : "install") + "</h3>";
+    html += "<li><h3>" + t(user ? "installUser" : win ? "installAdmin" : "install") + "</h3>";
+    if (offerUser) {
+      html += '<fieldset class="choice mode"><legend>' + t("modeLegend") + '</legend><div class="options">' +
+        ["admin", "user"].map(function (m) {
+          return '<label><input type="radio" name="mode" value="' + m + '"' + (state.mode === m ? " checked" : "") +
+            "><span><b>" + t(m === "admin" ? "modeAdmin" : "modeUser") + "</b></span></label>";
+        }).join("") + "</div></fieldset>";
+    }
     if (mac) {
       html += '<p class="note">' + t("macIperf", { brew: code("brew install iperf3") }) + "</p>" +
               '<p class="note">' + t("macQuarantine", { xattr: code("xattr -dr com.apple.quarantine " + f.name) }) + "</p>";
@@ -159,9 +183,14 @@
                  : " --server " + shellArg(state.server, ps) + " --token " + shellArg(state.token, pt);
     }
     html += cmd(win
-      ? "tar -xf " + f.name + "\ncd " + dir + "\n.\\install.cmd" + args
+      ? "tar -xf " + f.name + "\ncd " + dir + "\n.\\install.cmd" + (user ? " -User" : "") + args
       : "tar xzf " + f.name + "\ncd " + dir + "\nsudo ./install.sh" + args);
-    html += '<p class="note">' + t(role === "server" ? "serverInstalls" : "probeInstalls") + "</p>";
+    if (user) {
+      html += '<p class="note">' + t("userNotes") + '</p><p class="note">' + t("userServer") + "</p>" +
+              '<p class="note">' + t("userPolicy") + "</p>";
+    } else {
+      html += '<p class="note">' + t(role === "server" ? "serverInstalls" : "probeInstalls") + "</p>";
+    }
     if (role === "probe") html += '<p class="note">' + t("tokenWhere") + "</p>";
     if (mac) html += '<p class="note">' + t("macUntested") + "</p>";
     html += "</li>";
@@ -179,7 +208,7 @@
     html += "</ol>";
 
     html += '<div class="after"><details><summary>' + t("update") + "</summary><p>" +
-      t("updateText", { un: code(win ? ".\\uninstall.cmd" : "sudo ./uninstall.sh"), purge: code(win ? "-Purge" : "--purge") }) +
+      t("updateText", { un: code(user ? ".\\uninstall.cmd -User" : win ? ".\\uninstall.cmd" : "sudo ./uninstall.sh"), purge: code(win ? "-Purge" : "--purge") }) +
       "</p></details></div>";
 
     box.innerHTML = html;
@@ -255,6 +284,7 @@
   });
 
   document.addEventListener("change", function (e) {
+    if (e.target.name === "mode") { state.mode = e.target.value; render(); return; }
     if (e.target.name === "role" || e.target.name === "platform") {
       state[e.target.name] = e.target.value;
       if (state.role && state.platform) history.replaceState(null, "", "#" + state.role + "/" + state.platform);
