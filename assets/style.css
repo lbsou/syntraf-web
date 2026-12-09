@@ -10,6 +10,8 @@
   --rule: #CBD6D3;
   --signal: #0E7A6C;
   --packet: #E8A100;
+  --packet-text: #9A6A00;
+  --alert: #C2412D;
   --term: #0F232B;
   --term-ink: #D9E6E2;
   --term-dim: #7F9AA0;
@@ -87,11 +89,55 @@ img { max-width: 100%; display: block; }
 .fig-head span:first-child { color: var(--ink); }
 .fig-foot { margin: 0; padding: 0.55rem 0.9rem; border-top: 1px dashed var(--rule); font: 400 0.8rem var(--mono); color: var(--muted); }
 
-.mesh { width: 100%; height: auto; padding: 1.5rem; overflow: visible; }
+.mesh { width: 100%; height: auto; padding: 1.5rem; overflow: visible; display: block; }
+/* repli statique (sans JavaScript) */
 .mesh .links path { stroke: var(--rule); stroke-width: 2; fill: none; }
 .mesh .nodes circle { fill: var(--ink); }
-.mesh .packets circle { fill: var(--packet); }
 .mesh .readings text { font: 600 11px var(--mono); fill: var(--muted); }
+
+/* maillage animé (assets/mesh.js) */
+.mesh .link { stroke: var(--rule); stroke-width: 2; fill: none; stroke-linecap: round; transition: stroke 0.8s, stroke-width 0.6s; }
+.mesh .link.hl { stroke: var(--ink); stroke-width: 2.5; }
+.mesh .link.warn { stroke: var(--packet); stroke-width: 2.5; }
+.mesh .link.bad { stroke: var(--alert); stroke-width: 3; }
+.mesh .link.back { stroke: var(--signal); stroke-width: 3; }
+.mesh .hit { stroke: transparent; stroke-width: 14; fill: none; pointer-events: stroke; cursor: crosshair; }
+.mesh .core { fill: var(--ink); }
+.mesh .nid { fill: var(--paper); font: 800 9px var(--mono); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.mesh .ring { fill: none; stroke: var(--alert); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.mesh .node.hot .ring { animation: ring 2.2s ease-out infinite; }
+.mesh .node.hot .core { fill: var(--alert); }
+@keyframes ring { 0% { opacity: 0.6; transform: scale(1); } 100% { opacity: 0; transform: scale(2); } }
+.mesh.anim .node-in { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.mesh.anim.go .node-in { animation: pop 0.55s cubic-bezier(.2, 1.5, .4, 1) both; }
+@keyframes pop { 0% { opacity: 0; transform: scale(0); } 100% { opacity: 1; transform: scale(1); } }
+.mesh .lbl {
+  font: 600 10.5px var(--mono); fill: var(--muted); text-anchor: middle; opacity: 0;
+  paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; transition: opacity 0.35s, fill 0.3s;
+}
+.mesh .lbl.on { opacity: 1; }
+.mesh .lbl { transition: opacity 0.6s, fill 0.6s; }
+.mesh .lbl.warn { fill: var(--packet-text); font-weight: 800; }
+.mesh .lbl.bad { fill: var(--alert); font-weight: 800; }
+.mesh .lbl.back { fill: var(--signal); }
+.mesh .pkt { fill: var(--packet); }
+.mesh .pkt.lost { fill: var(--alert); }
+
+/* état du maillage : une ligne de terminal sous la figure */
+.mesh-status {
+  margin: 0; padding: 0.55rem 0.9rem; background: var(--term); color: var(--term-ink);
+  font: 400 0.8rem/1.4 var(--mono); min-height: 2.5rem; display: flex; align-items: center; gap: 0.5rem;
+}
+.mesh-status:empty { display: none; }
+.mesh-status::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--term-green); }
+.mesh-status.warn { color: #F6C96B; }
+.mesh-status.warn::before { background: var(--packet); }
+.mesh-status.bad { color: #FF9C8A; }
+.mesh-status.bad::before { background: var(--alert); }
+.mesh-status.back { color: var(--term-green); }
+.fig-head .live { display: inline-flex; align-items: center; gap: 0.45rem; }
+.fig-head .live::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--signal); animation: live 3s ease-out infinite; }
+@keyframes live { 0% { box-shadow: 0 0 0 0 rgba(14, 122, 108, 0.55); } 70%, 100% { box-shadow: 0 0 0 0.4rem rgba(14, 122, 108, 0); } }
 
 /* bandeau défilant */
 .strip { border-block: 1px solid var(--ink); background: var(--ink); color: var(--paper); overflow: hidden; }
@@ -244,7 +290,7 @@ code { font: 400 0.9em var(--mono); background: var(--paper-2); padding: 0.05em 
 .noscript { width: min(100% - 2.5rem, var(--max)); margin: 1rem auto; }
 
 @media (prefers-reduced-motion: reduce) {
-  .mesh .packets { display: none; }
+  .fig-head .live::before { animation: none; }
   .cursor { animation: none; }
   .strip-in { animation: none; }
   html { scroll-behavior: auto; }

@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script src="release.js" defer></script>
 <script src="assets/app.js" defer></script>
+<script src="assets/mesh.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#install" data-i18n="skip">Aller à l'installation</a>
@@ -45,30 +46,18 @@
     </div>
 
     <figure class="fig">
-      <figcaption class="fig-head"><span>fig. 1</span><span data-i18n="fig1">maillage de mesure</span></figcaption>
-      <svg class="mesh" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 220" role="img" aria-labelledby="mesh-title">
+      <figcaption class="fig-head"><span>fig. 1</span><span class="live" data-i18n="fig1">maillage de mesure, en direct</span></figcaption>
+      <svg class="mesh" viewBox="0 0 360 220" role="img" aria-labelledby="mesh-title">
         <title id="mesh-title" data-i18n="meshTitle">Cinq sondes qui se mesurent deux à deux</title>
-        <g class="links">
-          <path id="l1" d="M60 60 L300 40"/><path id="l2" d="M60 60 L180 170"/><path id="l3" d="M300 40 L180 170"/>
-          <path id="l4" d="M60 60 L40 190"/><path id="l5" d="M40 190 L180 170"/><path id="l6" d="M300 40 L330 160"/>
-          <path id="l7" d="M330 160 L180 170"/><path id="l8" d="M60 60 L330 160"/>
-        </g>
+        <!-- repli sans JavaScript ; assets/mesh.js remplace ce contenu par le maillage animé -->
+        <g class="links"><path d="M40 60 L230 25"/><path d="M40 60 L330 150"/><path d="M40 60 L90 200"/><path d="M40 60 L185 150"/><path d="M230 25 L330 150"/><path d="M230 25 L90 200"/><path d="M230 25 L185 150"/><path d="M330 150 L90 200"/><path d="M330 150 L185 150"/><path d="M90 200 L185 150"/></g>
         <g class="readings" aria-hidden="true">
-          <text x="168" y="40">12 ms</text><text x="236" y="112" data-i18n="meshLoss">0,2 %</text><text x="70" y="134">3 ms</text>
+          <text x="132" y="34">15 ms</text><text x="292" y="80">10 ms</text><text x="206" y="194">16 ms</text>
         </g>
-        <g class="packets" aria-hidden="true">
-          <circle r="4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath xlink:href="#l1"/></animateMotion></circle>
-          <circle r="4"><animateMotion dur="1.9s" begin="0.7s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1"><mpath xlink:href="#l3"/></animateMotion></circle>
-          <circle r="4"><animateMotion dur="2.2s" begin="0.3s" repeatCount="indefinite"><mpath xlink:href="#l5"/></animateMotion></circle>
-          <circle r="4"><animateMotion dur="3.1s" begin="1.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1"><mpath xlink:href="#l8"/></animateMotion></circle>
-          <circle r="4"><animateMotion dur="1.6s" begin="0.4s" repeatCount="indefinite"><mpath xlink:href="#l6"/></animateMotion></circle>
-        </g>
-        <g class="nodes">
-          <circle cx="60" cy="60" r="9"/><circle cx="300" cy="40" r="9"/><circle cx="180" cy="170" r="9"/>
-          <circle cx="40" cy="190" r="9"/><circle cx="330" cy="160" r="9"/>
-        </g>
+        <g class="nodes"><circle cx="40" cy="60" r="9"/><circle cx="230" cy="25" r="9"/><circle cx="330" cy="150" r="9"/><circle cx="90" cy="200" r="9"/><circle cx="185" cy="150" r="9"/></g>
       </svg>
-      <p class="fig-foot" data-i18n="fig1Foot">5 sondes · chacune mesure toutes les autres · dans les deux sens</p>
+      <p class="mesh-status" aria-hidden="true"></p>
+      <p class="fig-foot" data-i18n="fig1Foot">5 sondes, maillage complet · survolez un lien</p>
     </figure>
   </section>
 

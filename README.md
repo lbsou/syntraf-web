@@ -39,6 +39,10 @@ python -m http.server 8000      # puis http://127.0.0.1:8000/  (#server/debian, 
 python -m pytest tests          # contrôle de tools/update_release.py
 ```
 
+Le maillage de l'accueil (fig. 1) est animé par `assets/mesh.js` : paquets dans les deux sens, délais en direct, incidents
+simulés (délai, puis perte, puis retour à la normale) racontés sur la ligne d'état. Il se fige si le système demande
+moins d'animations ; c'est notamment le cas sous Windows quand « Effets d'animation » est désactivé.
+
 Polices : Atkinson Hyperlegible Next et Mono (Google Fonts). Les animations (maillage, curseur, bandeau défilant)
 s'arrêtent si le système demande moins d'animations. Chaque texte de la page porte un `data-i18n` (ou `data-i18n-alt`,
 `data-i18n-aria` pour les attributs) dont la traduction est dans `assets/app.js`.
