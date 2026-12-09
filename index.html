@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600;800&family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <script src="release.js" defer></script>
 <script src="assets/app.js" defer></script>
@@ -17,72 +17,223 @@
 <a class="skip" href="#install" data-i18n="skip">Aller à l'installation</a>
 
 <header class="top">
-  <div class="lang" role="group" aria-label="Langue / Language">
-    <button type="button" data-lang="fr" lang="fr">Français</button>
-    <button type="button" data-lang="en" lang="en">English</button>
+  <div class="wrap top-in">
+    <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>syntraf</a>
+    <nav class="nav" data-i18n-aria="navLabel" aria-label="Sections">
+      <a href="#why" data-i18n="navWhy">pourquoi</a>
+      <a href="#how" data-i18n="navHow">comment ça marche</a>
+      <a href="#install" data-i18n="navInstall">installer</a>
+      <a href="https://github.com/lbsou/syntraf">github <span aria-hidden="true">↗</span></a>
+    </nav>
+    <span class="badge">v<span id="version">—</span></span>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" data-lang="fr" lang="fr">fr</button><span aria-hidden="true">|</span><button type="button" data-lang="en" lang="en">en</button>
+    </div>
   </div>
 </header>
 
-<main>
-  <section class="hero">
+<main id="top">
+  <section class="hero wrap">
     <div class="hero-text">
-      <h1>SYNTRAF</h1>
+      <p class="eyebrow" data-i18n="heroEyebrow">// mesure active · auto-hébergée · hors ligne</p>
+      <h1>SYNTRAF<span class="cursor" aria-hidden="true"></span></h1>
       <p class="tagline" data-i18n="tagline">La perte, la gigue et la latence entre tous vos sites, mesurées en continu.</p>
+      <div class="ctas">
+        <a class="btn btn-solid" href="#install"><span aria-hidden="true">&gt;</span> <span data-i18n="ctaInstall">installer</span></a>
+        <a class="btn btn-line" href="https://github.com/lbsou/syntraf"><span data-i18n="ctaSource">code source</span> <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
-    <svg class="mesh" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 220" role="img" aria-labelledby="mesh-title">
-      <title id="mesh-title" data-i18n="meshTitle">Cinq sondes qui se mesurent deux à deux</title>
-      <g class="links">
-        <path id="l1" d="M60 60 L300 40"/><path id="l2" d="M60 60 L180 170"/><path id="l3" d="M300 40 L180 170"/>
-        <path id="l4" d="M60 60 L40 190"/><path id="l5" d="M40 190 L180 170"/><path id="l6" d="M300 40 L330 160"/>
-        <path id="l7" d="M330 160 L180 170"/><path id="l8" d="M60 60 L330 160"/>
-      </g>
-      <g class="readings" aria-hidden="true">
-        <text x="168" y="40">12 ms</text><text x="236" y="112">0,2 %</text><text x="70" y="134">3 ms</text>
-      </g>
-      <g class="packets" aria-hidden="true">
-        <circle r="4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath xlink:href="#l1"/></animateMotion></circle>
-        <circle r="4"><animateMotion dur="1.9s" begin="0.7s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1"><mpath xlink:href="#l3"/></animateMotion></circle>
-        <circle r="4"><animateMotion dur="2.2s" begin="0.3s" repeatCount="indefinite"><mpath xlink:href="#l5"/></animateMotion></circle>
-        <circle r="4"><animateMotion dur="3.1s" begin="1.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1"><mpath xlink:href="#l8"/></animateMotion></circle>
-        <circle r="4"><animateMotion dur="1.6s" begin="0.4s" repeatCount="indefinite"><mpath xlink:href="#l6"/></animateMotion></circle>
-      </g>
-      <g class="nodes">
-        <circle cx="60" cy="60" r="9"/><circle cx="300" cy="40" r="9"/><circle cx="180" cy="170" r="9"/>
-        <circle cx="40" cy="190" r="9"/><circle cx="330" cy="160" r="9"/>
-      </g>
-    </svg>
+
+    <figure class="fig">
+      <figcaption class="fig-head"><span>fig. 1</span><span data-i18n="fig1">maillage de mesure</span></figcaption>
+      <svg class="mesh" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 220" role="img" aria-labelledby="mesh-title">
+        <title id="mesh-title" data-i18n="meshTitle">Cinq sondes qui se mesurent deux à deux</title>
+        <g class="links">
+          <path id="l1" d="M60 60 L300 40"/><path id="l2" d="M60 60 L180 170"/><path id="l3" d="M300 40 L180 170"/>
+          <path id="l4" d="M60 60 L40 190"/><path id="l5" d="M40 190 L180 170"/><path id="l6" d="M300 40 L330 160"/>
+          <path id="l7" d="M330 160 L180 170"/><path id="l8" d="M60 60 L330 160"/>
+        </g>
+        <g class="readings" aria-hidden="true">
+          <text x="168" y="40">12 ms</text><text x="236" y="112" data-i18n="meshLoss">0,2 %</text><text x="70" y="134">3 ms</text>
+        </g>
+        <g class="packets" aria-hidden="true">
+          <circle r="4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath xlink:href="#l1"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="1.9s" begin="0.7s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1"><mpath xlink:href="#l3"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="2.2s" begin="0.3s" repeatCount="indefinite"><mpath xlink:href="#l5"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="3.1s" begin="1.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1"><mpath xlink:href="#l8"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="1.6s" begin="0.4s" repeatCount="indefinite"><mpath xlink:href="#l6"/></animateMotion></circle>
+        </g>
+        <g class="nodes">
+          <circle cx="60" cy="60" r="9"/><circle cx="300" cy="40" r="9"/><circle cx="180" cy="170" r="9"/>
+          <circle cx="40" cy="190" r="9"/><circle cx="330" cy="160" r="9"/>
+        </g>
+      </svg>
+      <p class="fig-foot" data-i18n="fig1Foot">5 sondes · chacune mesure toutes les autres · dans les deux sens</p>
+    </figure>
   </section>
 
-  <section id="install" class="install" aria-labelledby="install-title">
-    <h2 id="install-title" data-i18n="installTitle">Installer</h2>
+  <div class="strip" aria-hidden="true">
+    <div class="strip-in">
+      <span>debian</span><span>ubuntu</span><span>rhel</span><span>rocky</span><span>alma</span><span>alpine</span><span>windows</span><span>macos</span><span>victoriametrics</span><span>grafana</span><span>iperf3v</span>
+      <span>debian</span><span>ubuntu</span><span>rhel</span><span>rocky</span><span>alma</span><span>alpine</span><span>windows</span><span>macos</span><span>victoriametrics</span><span>grafana</span><span>iperf3v</span>
+    </div>
+  </div>
 
-    <fieldset class="choice">
-      <legend data-i18n="roleLegend">Cette machine sera</legend>
-      <div class="options">
-        <label><input type="radio" name="role" value="server"><span><b data-i18n="roleServer">le serveur</b><small data-i18n="roleServerHint">interface web, VictoriaMetrics et Grafana</small></span></label>
-        <label><input type="radio" name="role" value="probe"><span><b data-i18n="roleProbe">une sonde</b><small data-i18n="roleProbeHint">mesure vers les autres sondes</small></span></label>
+  <section id="why" class="section wrap" aria-labelledby="why-title">
+    <div class="section-head">
+      <p class="eyebrow" data-i18n="whyEyebrow">// ce que les écrans verts ne montrent pas</p>
+      <h2 id="why-title" class="section-title" data-i18n="whyTitle">pourquoi.</h2>
+      <p class="lead" data-i18n="whyLead">Savoir comment votre réseau se comporte pour vos utilisateurs, avant qu'ils appellent le soutien.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <p class="card-idx">01</p>
+        <h3 data-i18n="why1Title">Les appels coupent, mais tout est vert.</h3>
+        <p data-i18n="why1Text">Les graphes de débit disent si un lien est plein, pas s'il porte bien une conversation. SYNTRAF mesure ce que vivent les utilisateurs : perte, gigue, délai et note de qualité vocale (MOS), par lien et par sens.</p>
+      </article>
+      <article class="card">
+        <p class="card-idx">02</p>
+        <h3 data-i18n="why2Title">« Est-ce le réseau ? »</h3>
+        <p data-i18n="why2Text">Chaque site est mesuré vers tous les autres, en permanence : la réponse est déjà là, avec l'historique qui montre quand ça a commencé et quels liens sont touchés.</p>
+      </article>
+      <article class="card">
+        <p class="card-idx">03</p>
+        <h3 data-i18n="why3Title">Tenir les fournisseurs à leurs engagements.</h3>
+        <p data-i18n="why3Text">Des semaines de mesures par lien et par sens : des faits à poser sur la table quand on discute d'un contrat ou d'un niveau de service.</p>
+      </article>
+      <article class="card">
+        <p class="card-idx">04</p>
+        <h3 data-i18n="why4Title">Voir le problème avant la panne.</h3>
+        <p data-i18n="why4Text">Chaque lien est comparé à son propre comportement habituel : un lien soudain pire que d'habitude est signalé, même s'il est encore « up ».</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="how" class="section wrap" aria-labelledby="how-title">
+    <div class="section-head">
+      <p class="eyebrow" data-i18n="howEyebrow">// des sondes, un serveur, chez vous</p>
+      <h2 id="how-title" class="section-title" data-i18n="howTitle">comment ça marche.</h2>
+      <p class="lead" data-i18n="howLead">De petites sondes placées dans vos bureaux, centres de données et sites distants s'échangent un trafic de test léger, jour et nuit. Un serveur central recueille les résultats, les affiche et alerte dès qu'un lien se comporte moins bien que d'habitude.</p>
+    </div>
+
+    <div class="how">
+      <figure class="fig diagram">
+        <figcaption class="fig-head"><span>fig. 2</span><span data-i18n="fig2">architecture</span></figcaption>
+        <div class="dg">
+          <div class="dg-sites">
+            <span class="dg-label" data-i18n="dgSites">// vos sites</span>
+            <div class="dg-row">
+              <span class="dg-node"><span data-i18n="dgProbe">sonde</span><small data-i18n="dgHq">siège</small></span><span class="dg-link" aria-hidden="true">⇄</span>
+              <span class="dg-node"><span data-i18n="dgProbe">sonde</span><small data-i18n="dgBranch">succursale</small></span><span class="dg-link" aria-hidden="true">⇄</span>
+              <span class="dg-node"><span data-i18n="dgProbe">sonde</span><small data-i18n="dgDc">centre de données</small></span>
+            </div>
+          </div>
+          <div class="dg-arrow"><span data-i18n="dgResults">résultats et journaux, chiffrés</span><b aria-hidden="true">↓</b></div>
+          <div class="dg-server"><span data-i18n="dgServer">serveur SYNTRAF</span><small data-i18n="dgPremises">sur vos serveurs</small></div>
+          <div class="dg-out" aria-hidden="true"><b>↓</b><b>↓</b><b>↓</b></div>
+          <div class="dg-row">
+            <span class="dg-node alt" data-i18n="dgDashboards">tableaux de bord</span>
+            <span class="dg-node alt" data-i18n="dgMap">carte en direct</span>
+            <span class="dg-node alt" data-i18n="dgAlerts">alertes</span>
+          </div>
+        </div>
+      </figure>
+
+      <ol class="flow">
+        <li><span class="idx">01</span><div><h3 data-i18n="flow1Title">installer le serveur.</h3><p data-i18n="flow1Text">Sur une machine Linux, Windows ou macOS. Il arrive complet : interface web, base de données et tableaux de bord, déjà reliés.</p></div></li>
+        <li><span class="idx">02</span><div><h3 data-i18n="flow2Title">installer une sonde par site.</h3><p data-i18n="flow2Text">Un petit service sur n'importe quel ordinateur ou machine virtuelle Linux, Windows ou Mac.</p></div></li>
+        <li><span class="idx">03</span><div><h3 data-i18n="flow3Title">approuver les sondes.</h3><p data-i18n="flow3Text">Dans l'interface web, choisissez quels sites mesurent lesquels. Les mesures démarrent aussitôt.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="term">
+      <div class="term-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="termTitle">trafic de test</span></div>
+      <pre><span class="c" data-i18n="termProfile">// profil « appel vocal », par lien</span>
+<span class="g" aria-hidden="true">→</span> <span data-i18n="termRate">débit       ≈ 87 kb/s dans chaque sens</span>
+<span class="g" aria-hidden="true">→</span> <span data-i18n="termMeasures">mesures     perte · gigue · délai · MOS</span>
+<span class="g" aria-hidden="true">→</span> <span data-i18n="termWays">sens        aller et retour, séparément</span>
+<span class="ok" aria-hidden="true">✓</span> <span data-i18n="termConfig">configuration depuis l'interface web, aucun fichier à éditer sur les sites</span></pre>
+    </div>
+
+    <div class="shots">
+      <figure class="fig shot">
+        <figcaption class="fig-head"><span>fig. 3</span><span data-i18n="fig3">carte en direct</span></figcaption>
+        <img src="assets/img/livemap.png" alt="Carte en direct de SYNTRAF : les sites et la qualité de chaque lien" data-i18n-alt="fig3Alt" loading="lazy">
+      </figure>
+      <figure class="fig shot">
+        <figcaption class="fig-head"><span>fig. 4</span><span data-i18n="fig4">tableaux de bord grafana</span></figcaption>
+        <img src="assets/img/grafana.png" alt="Tableaux de bord Grafana de SYNTRAF" data-i18n-alt="fig4Alt" loading="lazy">
+      </figure>
+    </div>
+
+    <ul class="tags" aria-label="Pour les équipes TI" data-i18n-aria="tagsLabel">
+      <li data-i18n="tag1">chez vous, sans nuage</li><li data-i18n="tag2">installation hors ligne</li><li data-i18n="tag3">connexions chiffrées et authentifiées</li>
+      <li data-i18n="tag4">mises à jour signées, par vagues</li><li data-i18n="tag5">derrière NAT</li><li data-i18n="tag6">rôles admin et lecture seule</li>
+      <li data-i18n="tag7">journal d'audit</li><li data-i18n="tag8">API REST</li><li data-i18n="tag9">français et anglais</li>
+    </ul>
+  </section>
+
+  <section id="install" class="section wrap" aria-labelledby="install-title">
+    <div class="section-head">
+      <p class="eyebrow" data-i18n="installEyebrow">// une archive, aucune connexion requise</p>
+      <h2 id="install-title" class="section-title" data-i18n="installTitle">installer.</h2>
+      <p class="lead" data-i18n="installLead">Choisissez le rôle de la machine et sa plateforme : la procédure s'affiche, commandes prêtes à copier.</p>
+    </div>
+
+    <div class="install-body">
+      <fieldset class="choice">
+        <legend><span class="idx">01</span><span data-i18n="roleLegend">Cette machine sera</span></legend>
+        <div class="options">
+          <label><input type="radio" name="role" value="server"><span><b data-i18n="roleServer">le serveur</b><small data-i18n="roleServerHint">interface web, VictoriaMetrics et Grafana</small></span></label>
+          <label><input type="radio" name="role" value="probe"><span><b data-i18n="roleProbe">une sonde</b><small data-i18n="roleProbeHint">mesure vers les autres sondes</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="choice">
+        <legend><span class="idx">02</span><span data-i18n="platformLegend">Sur</span></legend>
+        <div class="options platforms">
+          <label><input type="radio" name="platform" value="debian"><span><b>Debian, Ubuntu</b></span></label>
+          <label><input type="radio" name="platform" value="rhel"><span><b>RHEL, Rocky, Alma</b></span></label>
+          <label><input type="radio" name="platform" value="alpine"><span><b>Alpine</b></span></label>
+          <label><input type="radio" name="platform" value="windows"><span><b>Windows</b></span></label>
+          <label><input type="radio" name="platform" value="macos"><span><b>macOS</b><small data-i18n="macosHint">Apple silicon</small></span></label>
+        </div>
+      </fieldset>
+
+      <div class="proc-wrap">
+        <p class="proc-label"><span class="idx">03</span><span data-i18n="procLabel">procédure</span></p>
+        <p class="proc-empty" data-i18n="procEmpty">// choisissez un rôle et une plateforme</p>
+        <div id="procedure" class="procedure" aria-live="polite"></div>
       </div>
-    </fieldset>
+    </div>
+  </section>
 
-    <fieldset class="choice">
-      <legend data-i18n="platformLegend">Sur</legend>
-      <div class="options platforms">
-        <label><input type="radio" name="platform" value="debian"><span><b>Debian, Ubuntu</b></span></label>
-        <label><input type="radio" name="platform" value="rhel"><span><b>RHEL, Rocky, Alma</b></span></label>
-        <label><input type="radio" name="platform" value="alpine"><span><b>Alpine</b></span></label>
-        <label><input type="radio" name="platform" value="windows"><span><b>Windows</b></span></label>
-        <label><input type="radio" name="platform" value="macos"><span><b>macOS</b><small data-i18n="macosHint">Apple silicon</small></span></label>
-      </div>
-    </fieldset>
-
-    <div id="procedure" class="procedure" aria-live="polite"></div>
+  <section class="closing">
+    <div class="wrap">
+      <p class="closing-mark">syntraf<span class="cursor" aria-hidden="true"></span></p>
+      <p class="closing-line" data-i18n="closing">// mesurer le réseau, plutôt que le deviner.</p>
+    </div>
   </section>
 </main>
 
 <footer class="foot">
-  <p><span data-i18n="footVersion">Version</span> <span id="version">—</span><span id="published"></span>.
-    <a href="https://github.com/lbsou/syntraf" data-i18n="footSource">Code source et documentation</a>.
-    <a href="https://github.com/lbsou/iperf3v">iperf3v</a>.</p>
+  <div class="wrap foot-in">
+    <div class="foot-col">
+      <p class="eyebrow" data-i18n="footProject">// projet</p>
+      <a href="https://github.com/lbsou/syntraf" data-i18n="footSource">Code source et documentation</a>
+      <a href="https://github.com/lbsou/syntraf/releases" data-i18n="footReleases">versions publiées</a>
+    </div>
+    <div class="foot-col">
+      <p class="eyebrow" data-i18n="footTools">// outils</p>
+      <a href="https://github.com/lbsou/iperf3v">iperf3v</a>
+      <a href="https://victoriametrics.com/">VictoriaMetrics</a>
+      <a href="https://grafana.com/">Grafana</a>
+    </div>
+    <div class="foot-col">
+      <p class="eyebrow">// version</p>
+      <p><span data-i18n="footCurrent">Version courante</span><span id="published"></span>.</p>
+    </div>
+  </div>
 </footer>
 <noscript><p class="noscript">Les archives sont dans les releases GitHub : https://github.com/lbsou/syntraf/releases</p></noscript>
 </body>

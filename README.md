@@ -6,7 +6,7 @@ construction : GitHub Pages le sert tel quel.
 
 | Fichier | Rôle |
 |---|---|
-| `index.html`, `assets/` | la page, son style, la procédure (`assets/app.js`, textes FR/EN compris) |
+| `index.html`, `assets/` | la page (présentation, fonctionnement, installation), son style, la procédure et tous les textes FR/EN (`assets/app.js`), les captures (`assets/img/`, reprises de `syntraf/docs/html/img/`) |
 | `release.js` | la version publiée : nom, taille et SHA-256 de chaque archive (généré, ne pas modifier à la main) |
 | `tools/update_release.py` | écrit `release.js` à partir du dossier `dist/` de SYNTRAF |
 
@@ -39,5 +39,6 @@ python -m http.server 8000      # puis http://127.0.0.1:8000/  (#server/debian, 
 python -m pytest tests          # contrôle de tools/update_release.py
 ```
 
-Polices : Atkinson Hyperlegible Next et Mono (Google Fonts). Le maillage animé s'arrête si le système demande moins
-d'animations.
+Polices : Atkinson Hyperlegible Next et Mono (Google Fonts). Les animations (maillage, curseur, bandeau défilant)
+s'arrêtent si le système demande moins d'animations. Chaque texte de la page porte un `data-i18n` (ou `data-i18n-alt`,
+`data-i18n-aria` pour les attributs) dont la traduction est dans `assets/app.js`.
